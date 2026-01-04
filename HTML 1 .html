@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournois Free Fire - 8 Participants</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #FF5722;
+            --secondary-color: #2196F3;
+            --dark-color: #121212;
+            --light-color: #f4f4f4;
+            --accent-color: #FFC107;
+            --success-color: #4CAF50;
+            --danger-color: #F44336;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--light-color);
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 87, 34, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-right: 15px;
+            text-shadow: 0 0 10px rgba(255, 87, 34, 0.7);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .rules {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .rules h2 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .rules h2 i {
+            margin-right: 10px;
+        }
+
+        .rules ul {
+            list-style-type: none;
+            padding-left: 10px;
+        }
+
+        .rules li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .rules li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -3px;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .registration, .participants-list {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(33, 150, 243, 0.2);
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(33, 150, 243, 0.3);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary-color), #FF7043);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(255, 87, 34, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(255, 87, 34, 0.4);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to right, var(--secondary-color), #42A5F5);
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 12px rgba(33, 150, 243, 0.4);
+        }
+
+        .participants-container {
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .participant-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s;
+        }
+
+        .participant-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .participant-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .participant-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .participant-name {
+            font-weight: 600;
+            color: white;
+        }
+
+        .participant-id {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn {
+            background: rgba(244, 67, 54, 0.2);
+            color: var(--danger-color);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .counter {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .counter span {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid var(--success-color);
+            color: #C8E6C9;
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid var(--danger-color);
+            color: #FFCDD2;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--secondary-color);
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .github-link i {
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-fire-flame-curved logo-icon"></i>
+                <h1>Tournois Free Fire</h1>
+            </div>
+            <p class="tagline">8 participants • Un seul vainqueur • Compétition intense</p>
+        </header>
+
+        <div class="rules">
+            <h2><i class="fas fa-trophy"></i> Règles du Tournoi</h2>
+            <ul>
+                <li>Le tournoi est limité à <strong>8 participants</strong> exactement</li>
+                <li>Format: <strong>Élimination directe</strong> (quart de finale, demi-finale, finale)</li>
+                <li>Le vainqueur est déterminé par <strong>le nombre d'éliminations et la survie</strong></li>
+                <li>Chaque match dure <strong>15 minutes maximum</strong></li>
+                <li>En cas d'égalité, un <strong>match de départage</strong> est organisé</li>
+                <li>Le vainqueur final remporte le <strong>titre de champion</strong> du tournoi</li>
+            </ul>
+        </div>
+
+        <div class="status-bar">
+            <div class="counter">
+                Participants inscrits: <span id="participant-count">0</span>/8
+            </div>
+            <div>
+                <button id="reset-btn" class="btn">
+                    <i class="fas fa-rotate-left"></i> Réinitialiser
+                </button>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="main-content">
+            <div class="registration">
+                <h2 class="section-title"><i class="fas fa-user-plus"></i> Inscription Participant</h2>
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="player-name"><i class="fas fa-user"></i> Nom du Joueur</label>
+                        <input type="text" id="player-name" placeholder="Entrez votre nom de joueur Free Fire" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="player-id"><i class="fas fa-id-card"></i> ID Free Fire</label>
+                        <input type="text" id="player-id" placeholder="Ex: 1234567890" required>
+                    </div>
+                    <button type="submit" class="btn">
+                        <i class="fas fa-plus-circle"></i> Ajouter Participant
+                    </button>
+                </form>
+            </div>
+
+            <div class="participants-list">
+                <h2 class="section-title"><i class="fas fa-users"></i> Participants Inscrits</h2>
+                <div class="participants-container" id="participants-container">
+                    <!-- Les participants seront ajoutés ici dynamiquement -->
+                    <p id="empty-message" style="text-align: center; color: #888; padding: 30px;">
+                        Aucun participant inscrit pour le moment
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="dashboard.html" id="dashboard-btn" class="btn btn-secondary" style="display: none;">
+                <i class="fas fa-chess-board"></i> Voir le Tableau du Tournoi
+            </a>
+            <a href="github.html" class="btn">
+                <i class="fab fa-github"></i> Déployer sur GitHub
+            </a>
+        </div>
+
+        <footer>
+            <p>Tournois Free Fire &copy; 2023 - Créé avec <i class="fas fa-heart" style="color: var(--primary-color);"></i> pour la communauté Free Fire</p>
+            <a href="github.html" class="github-link">
+                <i class="fab fa-github"></i> Instructions pour déployer sur GitHub
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        // Variables globales
+        let participants = JSON.parse(localStorage.getItem('freeFireParticipants')) || [];
+        const MAX_PARTICIPANTS = 8;
+
+        // Éléments DOM
+        const registrationForm = document.getElementById('registration-form');
+        const playerNameInput = document.getElementById('player-name');
+        const playerIdInput = document.getElementById('player-id');
+        const participantsContainer = document.getElementById('participants-container');
+        const emptyMessage = document.getElementById('empty-message');
+        const participantCount = document.getElementById('participant-count');
+        const dashboardBtn = document.getElementById('dashboard-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const messageDiv = document.getElementById('message');
+
+        // Fonction pour afficher un message
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Fonction pour mettre à jour l'affichage des participants
+        function updateParticipantsDisplay() {
+            participantsContainer.innerHTML = '';
+            
+            if (participants.length === 0) {
+                emptyMessage.style.display = 'block';
+                participantsContainer.appendChild(emptyMessage);
+            } else {
+                emptyMessage.style.display = 'none';
+                
+                participants.forEach((participant, index) => {
+                    const participantElement = document.createElement('div');
+                    participantElement.className = 'participant-item';
+                    
+                    participantElement.innerHTML = `
+                        <div class="participant-info">
+                            <div class="participant-avatar">${participant.name.charAt(0).toUpperCase()}</div>
+                            <div>
+                                <div class="participant-name">${participant.name}</div>
+                                <div class="participant-id">ID: ${participant.id}</div>
+                            </div>
+                        </div>
+                        <button class="remove-btn" data-index="${index}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    
+                    participantsContainer.appendChild(participantElement);
+                });
+                
+                // Ajouter des écouteurs d'événements aux boutons de suppression
+                document.querySelectorAll('.remove-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        removeParticipant(index);
+                    });
+                });
+            }
+            
+            // Mettre à jour le compteur
+            participantCount.textContent = participants.length;
+            
+            // Afficher/masquer le bouton du tableau de bord
+            if (participants.length === MAX_PARTICIPANTS) {
+                dashboardBtn.style.display = 'inline-block';
+                showMessage(`Tournoi prêt! Tous les ${MAX_PARTICIPANTS} participants sont inscrits.`, 'success');
+            } else {
+                dashboardBtn.style.display = 'none';
+            }
+            
+            // Sauvegarder dans le localStorage
+            localStorage.setItem('freeFireParticipants', JSON.stringify(participants));
+        }
+
+        // Fonction pour ajouter un participant
+        function addParticipant(name, id) {
+            if (participants.length >= MAX_PARTICIPANTS) {
+                showMessage(`Le tournoi est complet avec ${MAX_PARTICIPANTS} participants.`, 'error');
+                return false;
+            }
+            
+            // Vérifier si l'ID est déjà utilisé
+            if (participants.some(p => p.id === id)) {
+                showMessage('Cet ID Free Fire est déjà inscrit.', 'error');
+                return false;
+            }
+            
+            // Vérifier si le nom est déjà utilisé
+            if (participants.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+                showMessage('Ce nom de joueur est déjà inscrit.', 'error');
+                return false;
+            }
+            
+            participants.push({ name, id });
+            updateParticipantsDisplay();
+            showMessage(`${name} a été inscrit avec succès!`, 'success');
+            return true;
+        }
+
+        // Fonction pour supprimer un participant
+        function removeParticipant(index) {
+            const removedParticipant = participants[index];
+            participants.splice(index, 1);
+            updateParticipantsDisplay();
+            showMessage(`${removedParticipant.name} a été retiré du tournoi.`, 'success');
+        }
+
+        // Fonction pour réinitialiser le tournoi
+        function resetTournament() {
+            if (participants.length > 0) {
+                if (confirm('Voulez-vous vraiment réinitialiser le tournoi? Tous les participants seront supprimés.')) {
+                    participants = [];
+                    updateParticipantsDisplay();
+                    showMessage('Tournoi réinitialisé. Vous pouvez maintenant inscrire de nouveaux participants.', 'success');
+                }
+            } else {
+                showMessage('Aucun participant à supprimer.', 'error');
+            }
+        }
+
+        // Écouteur d'événement pour le formulaire d'inscription
+        registrationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = playerNameInput.value.trim();
+            const id = playerIdInput.value.trim();
+            
+            if (!name || !id) {
+                showMessage('Veuillez remplir tous les champs.', 'error');
+                return;
+            }
+            
+            if (addParticipant(name, id)) {
+                // Réinitialiser le formulaire
+                registrationForm.reset();
+                playerNameInput.focus();
+            }
+        });
+
+        // Écouteur d'événement pour le bouton de réinitialisation
+        resetBtn.addEventListener('click', resetTournament);
+
+        // Initialiser l'affichage au chargement
+        document.addEventListener('DOMContentLoaded', updateParticipantsDisplay);
+    </script>
+</body>
+</htm
